@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b2d" />
+  <title>Fixora — Home services, handled beautifully</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="spark">✦</span> <span data-i18n="announcement">Reliable home services, without the runaround.</span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+    <nav class="desktop-nav">
+      <a href="#services" data-i18n="navServices">Services</a>
+      <a href="#how" data-i18n="navHow">How it works</a>
+      <a href="#pros" data-i18n="navPros">For professionals</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-switch" id="langToggle">বাংলা</button>
+      <button class="btn btn-quiet" id="dashboardOpen" data-i18n="myBookings" hidden>My bookings</button>
+      <button class="btn btn-quiet" id="logoutButton" data-i18n="logout" hidden>Log out</button>
+      <button class="btn btn-quiet" id="loginOpen" data-i18n="login">Log in</button>
+      <button class="btn btn-dark" id="signupOpen" data-i18n="getStarted">Get started ↗</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="heroEyebrow">THE SMARTER WAY TO GET IT FIXED</span></div>
+        <h1 data-i18n="heroTitle">Your home,<br><em>in good hands.</em></h1>
+        <p class="hero-sub" data-i18n="heroSub">From the little fixes to the big jobs, find trusted professionals and get your day back.</p>
+        <div class="search-panel">
+          <div class="search-field">
+            <span class="search-icon">⌕</span>
+            <input id="serviceSearch" placeholder="What do you need help with?" data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
+            <button id="searchButton" aria-label="Search">→</button>
+          </div>
+          <div class="search-meta">
+            <span>⌖ <span data-i18n="locationLabel">Serving Dhaka and nearby areas</span></span>
+            <span class="meta-separator">·</span>
+            <span data-i18n="verifiedPros">Verified professionals</span>
+          </div>
+        </div>
+        <div id="searchResults" class="search-results" aria-live="polite"></div>
+        <div class="trust-row">
+          <div class="avatar-stack"><i>H</i><i>S</i><i>R</i><i>+</i></div>
+          <span><strong>4.9/5</strong> <span data-i18n="customerTrust">from happy customers</span></span>
+          <span class="trust-divider"></span>
+          <span>✦ <span data-i18n="safeBooking">Safe, simple booking</span></span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85" alt="Professional technician working on a home repair" /></div>
+        <div class="floating-card card-top"><span class="status-dot"></span><div><b data-i18n="availableToday">Available today</b><small data-i18n="localExperts">Local experts near you</small></div><span class="card-arrow">↗</span></div>
+        <div class="floating-card card-bottom"><div class="mini-icon">✓</div><div><b data-i18n="peaceOfMind">Peace of mind, built in.</b><small data-i18n="supportText">Support from request to done</small></div></div>
+        <div class="hero-stamp">FIX<br>IT<br><span>RIGHT.</span></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section section-wrap" id="customerDashboard" hidden>
+      <div class="dashboard-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="bookingHistory">BOOKING HISTORY</span></div>
+          <h2 id="dashboardGreeting" data-i18n="dashboardTitle">Your service dashboard</h2>
+          <p data-i18n="dashboardSub">Review your bookings and follow each service request.</p>
+        </div>
+        <button class="btn btn-dark" id="refreshBookings" type="button" data-i18n="refresh">Refresh</button>
+      </div>
+      <div id="bookingList" class="booking-list" aria-live="polite"></div>
+    </section>
+
+    <section class="service-section section-wrap" id="services">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="exploreEyebrow">WHAT CAN WE HELP WITH?</span></div>
+          <h2 data-i18n="servicesTitle">A better fix for<br>every <em>to-do.</em></h2>
+        </div>
+        <a class="text-link" href="#services" data-i18n="viewAll">Explore all services ↗</a>
+      </div>
+      <div class="service-grid" id="serviceGrid">
+        <button class="service-card" data-service="Electrical Repair" type="button"><span class="service-emoji">ϟ</span><span class="service-count">01 / HOME</span><b data-i18n="electrical">Electrical</b><small data-i18n="electricalSub">Wiring, repairs & installation</small><span class="card-link">↗</span></button>
+        <button class="service-card" data-service="Plumbing" type="button"><span class="service-emoji">⌁</span><span class="service-count">02 / HOME</span><b data-i18n="plumbing">Plumbing</b><small data-i18n="plumbingSub">Leaks, pipes & fittings</small><span class="card-link">↗</span></button>
+        <button class="service-card" data-service="AC Repair" type="button"><span class="service-emoji">❄</span><span class="service-count">03 / HOME</span><b data-i18n="maintenance">Home maintenance</b><small data-i18n="maintenanceSub">AC, appliances & carpentry</small><span class="card-link">↗</span></button>
+        <button class="service-card" data-service="Automobile" type="button"><span class="service-emoji">⌁</span><span class="service-count">04 / AUTO</span><b data-i18n="automobile">Automobile</b><small data-i18n="automobileSub">Servicing, tyres & diagnostics</small><span class="card-link">↗</span></button>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-wrap how-inner">
+        <div class="how-intro">
+          <div class="eyebrow light"><span class="eyebrow-line"></span><span data-i18n="simpleEyebrow">LESS STRESS. MORE LIVING.</span></div>
+          <h2 data-i18n="howTitle">From “oh no”<br>to <em>all good.</em></h2>
+          <p data-i18n="howSub">A clear process, great people and updates at every step. That's the Fixora difference.</p>
+          <a class="btn btn-white" href="#services" data-i18n="findService">Find your service ↗</a>
+        </div>
+        <div class="steps">
+          <div class="step"><span>01</span><div><h3 data-i18n="step1Title">Tell us what’s up</h3><p data-i18n="step1Sub">Choose a service, describe the issue and select a date that works for you.</p></div><b>↗</b></div>
+          <div class="step"><span>02</span><div><h3 data-i18n="step2Title">Compare your options</h3><p data-i18n="step2Sub">Review available professionals and their quotations before you decide.</p></div><b>↗</b></div>
+          <div class="step"><span>03</span><div><h3 data-i18n="step3Title">Track it to done</h3><p data-i18n="step3Sub">Confirm your booking, follow progress and keep payment details in one place.</p></div><b>↗</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pro-section section-wrap" id="pros">
+      <div class="pro-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="proEyebrow">GOOD WORK DESERVES TO GROW</span></div>
+        <h2 data-i18n="proTitle">Are you the<br><em>fix-it person?</em></h2>
+        <p data-i18n="proSub">Join a community of skilled professionals. Get discovered, manage requests and grow your work with Fixora.</p>
+        <button class="btn btn-dark" id="proLearn" data-i18n="joinPro">Become a professional ↗</button>
+      </div>
+      <div class="pro-image">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85" alt="Skilled professional at work">
+        <div class="pro-image-label"><b>GOOD PEOPLE.</b><b>GREAT WORK.</b><span>THE FIXORA STANDARD</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <a class="brand brand-light" href="#"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+      <p data-i18n="footerLine">Making everyday fixes feel a little more effortless.</p>
+      <span>© 2026 Fixora</span>
+    </div>
+    <div class="footer-bottom"><span data-i18n="footerLocation">Made for homes in Bangladesh.</span><span>Privacy · Terms · Support</span></div>
+  </footer>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-brand">fixora<span>.</span></div>
+      <div class="modal-kicker" data-i18n="welcome">WELCOME TO FIXORA</div>
+      <h2 id="modalTitle" data-i18n="createAccount">Create your account</h2>
+      <p class="modal-desc" data-i18n="modalDesc">One account to book, manage and track your services.</p>
+      <div class="auth-tabs"><button class="active" id="tabSignup" data-i18n="signUp">Sign up</button><button id="tabLogin" data-i18n="login">Log in</button></div>
+      <form id="authForm">
+        <label><span data-i18n="fullName">Full name</span><input id="authName" placeholder="Your name" autocomplete="name" required /></label>
+        <label><span>Email</span><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email" required /></label>
+        <label><span data-i18n="password">Password</span><input id="authPassword" type="password" minlength="8" placeholder="At least 8 characters" autocomplete="current-password" required /></label>
+        <button class="btn btn-dark btn-full" type="submit" id="authSubmit" data-i18n="createAccount">Create account ↗</button>
+        <p class="form-note" id="authNote" data-i18n="demoNote">Your account is securely connected to Fixora.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+    <div class="modal booking-modal">
+      <button class="modal-close" id="bookingClose" aria-label="Close">×</button>
+      <div class="modal-brand">fixora<span>.</span></div>
+      <div class="modal-kicker">FIXORA BOOKING</div>
+      <h2 data-i18n="bookingTitle">Book a service</h2>
+      <p class="modal-desc" data-i18n="bookingIntro">Choose a date and the professional you want.</p>
+      <form id="bookingForm">
+        <input type="hidden" id="bookingServiceId">
+        <div class="selected-service"><small data-i18n="serviceLabel">Selected service</small><strong id="bookingServiceName"></strong></div>
+        <label><span data-i18n="chooseDate">Preferred date</span><input id="bookingDate" type="date" required></label>
+        <label><span data-i18n="problemLabel">Describe the problem</span><textarea id="bookingProblem" rows="3" maxlength="2000" placeholder="Tell the professional what needs to be fixed" data-i18n-placeholder="problemPlaceholder" required></textarea></label>
+        <label><span data-i18n="addressLabel">Service address</span><input id="bookingAddress" maxlength="500" placeholder="House, road, area, city" data-i18n-placeholder="addressPlaceholder" required></label>
+        <div class="technician-heading" data-i18n="chooseTechnician">Choose your technician</div>
+        <div id="technicianOptions" class="technician-options" aria-live="polite"></div>
+        <button class="btn btn-dark btn-full" type="submit" id="bookingSubmit" data-i18n="confirmBooking">Confirm booking</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

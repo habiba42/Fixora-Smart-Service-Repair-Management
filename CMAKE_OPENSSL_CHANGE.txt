@@ -1,0 +1,10 @@
+In backend/CMakeLists.txt, add:
+
+find_package(OpenSSL REQUIRED)
+
+Then add OpenSSL::Crypto to the existing fixora_backend target_link_libraries line.
+Example:
+
+target_link_libraries(fixora_backend PRIVATE Drogon::Drogon OpenSSL::Crypto)
+
+Keep any other libraries already listed in your file.

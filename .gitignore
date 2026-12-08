@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+backend/config.json
+**/*secret*
+**/*credentials*
+
+# Build files
+**/build/
+*.exe
+*.dll
+*.o
+*.a
+
+# User uploads
+backend/uploads/
+
+# Local editor settings
+.vscode/
+
+# Database backups
+*.dump
+*.backup
+*.bak
