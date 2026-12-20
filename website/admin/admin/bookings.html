@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d"><title>Fixora Admin — Bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="dashboard-page bookings-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link" href="dashboard.html"><span>▦</span> Overview</a>
+    <a class="side-link active" href="bookings.html"><span>▤</span> Bookings</a>
+    <a class="side-link" href="customers.html"><span>♙</span> Customers</a>
+    <a class="side-link" href="technicians.html"><span>⚒</span> Technicians</a>
+    <a class="side-link" href="services.html"><span>◇</span> Services</a>
+    <a class="side-link" href="payments.html"><span>৳</span> Payments</a>
+    <div class="sidebar-bottom">
+      <div class="admin-mini"><div class="avatar" id="avatar">A</div><div><strong id="adminName">Administrator</strong><small>Super administrator</small></div></div>
+      <button class="side-link logout-link" id="logoutBtn"><span>↪</span> Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">FIXORA OPERATIONS</span><h1>Bookings</h1></div>
+      <div class="topbar-right"><span class="live-indicator">● Live database</span><button class="icon-btn" id="refreshBtn" title="Refresh bookings">↻</button></div>
+    </header>
+
+    <section class="welcome-row booking-welcome">
+      <div><h2>Booking management</h2><p class="muted">Review customer requests, manage assignments and update service progress.</p></div>
+      <span class="date-chip" id="todayLabel"></span>
+    </section>
+
+    <section class="booking-summary" aria-label="Booking status summary">
+      <article class="booking-summary-card"><span>All bookings</span><strong id="countAll">—</strong></article>
+      <article class="booking-summary-card"><span>Pending</span><strong id="countPending">—</strong></article>
+      <article class="booking-summary-card"><span>In progress</span><strong id="countProgress">—</strong></article>
+      <article class="booking-summary-card"><span>Completed</span><strong id="countCompleted">—</strong></article>
+      <article class="booking-summary-card"><span>Cancelled</span><strong id="countCancelled">—</strong></article>
+    </section>
+
+    <section class="content-panel booking-panel">
+      <div class="panel-heading booking-panel-heading">
+        <div><h3>All service bookings</h3><p class="muted">Records are loaded from your PostgreSQL database.</p></div>
+        <span class="source-tag">PostgreSQL</span>
+      </div>
+      <div class="booking-toolbar">
+        <label class="booking-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search booking, customer, service or technician…" autocomplete="off"></label>
+        <select id="statusFilter" aria-label="Filter by booking status">
+          <option value="all">All statuses</option><option>Pending</option><option>Confirmed</option><option>Assigned</option><option>In Progress</option><option>Completed</option><option>Cancelled</option>
+        </select>
+      </div>
+      <div class="booking-feedback" id="bookingMessage" role="status" aria-live="polite">Loading bookings from PostgreSQL…</div>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table class="booking-table">
+          <thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Technician</th><th>Appointment</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+          <tbody id="bookingRows"></tbody>
+        </table>
+      </div>
+      <div class="booking-empty" id="emptyState" hidden>No bookings match your search or status filter.</div>
+    </section>
+    <p class="footnote">Fixora Admin · Booking records and updates are served by the authenticated backend.</p>
+  </main>
+
+  <div class="modal-backdrop" id="manageModal" hidden>
+    <section class="manage-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">BOOKING DETAILS</span><h2 id="modalTitle">Manage booking</h2></div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+      <div class="modal-booking-meta" id="modalMeta"></div>
+      <div class="modal-detail-grid" id="modalDetails"></div>
+      <form id="manageForm">
+        <label for="editStatus">Booking status</label>
+        <select id="editStatus" required>
+          <option>Pending</option><option>Confirmed</option><option>Assigned</option><option>In Progress</option><option>Completed</option><option>Cancelled</option>
+        </select>
+        <label for="editTechnician">Assigned technician</label>
+        <select id="editTechnician"><option value="0">Unassigned</option></select>
+        <p class="modal-hint">A technician cannot be assigned to another active booking on the same date. The database will enforce this rule.</p>
+        <p class="form-message" id="modalMessage" role="alert" aria-live="polite"></p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn modal-save" id="saveBooking">Save changes</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="bookings.js"></script>
+</body>
+</html>

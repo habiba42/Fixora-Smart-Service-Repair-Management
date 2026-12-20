@@ -7,7 +7,6 @@
 #include <string>
 using namespace std;
 
-// Observer Interface
 class BookingObserver
 {
 public:
@@ -16,7 +15,7 @@ public:
     virtual ~BookingObserver() = default;
 };
 
-// Concrete Observer 1
+
 class CustomerObserver : public BookingObserver
 {
 public:
@@ -27,7 +26,7 @@ public:
     }
 };
 
-// Concrete Observer 2
+
 class TechnicianObserver : public BookingObserver
 {
 public:
@@ -38,7 +37,7 @@ public:
     }
 };
 
-// Concrete Observer 3
+
 class AdminObserver : public BookingObserver
 {
 public:
@@ -49,7 +48,7 @@ public:
     }
 };
 
-// Subject / Publisher
+
 class BookingEventPublisher
 {
 private:

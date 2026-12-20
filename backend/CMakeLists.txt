@@ -10,7 +10,9 @@ find_package(Drogon CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
 
 add_executable(fixora_backend main.cpp)
-
+target_include_directories(fixora_backend PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
 target_link_libraries(fixora_backend PRIVATE
     Drogon::Drogon
     OpenSSL::Crypto

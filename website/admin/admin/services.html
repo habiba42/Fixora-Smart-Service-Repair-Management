@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d"><title>Fixora Admin — Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="dashboard-page module-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="side-link" href="bookings.html"><span>▤</span> Bookings</a>
+<a class="side-link" href="customers.html"><span>♙</span> Customers</a>
+<a class="side-link" href="technicians.html"><span>⚒</span> Technicians</a>
+<a class="side-link active" href="services.html"><span>◇</span> Services</a>
+<a class="side-link" href="payments.html"><span>৳</span> Payments</a>
+    <div class="sidebar-bottom">
+      <div class="admin-mini"><div class="avatar" id="avatar">A</div><div><strong id="adminName">Administrator</strong><small>Super administrator</small></div></div>
+      <button class="side-link logout-link" id="logoutBtn"><span>↪</span> Sign out</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">FIXORA OPERATIONS</span><h1>Services</h1></div>
+      <div class="topbar-right"><span class="live-indicator">● Live database</span><button class="icon-btn" id="refreshBtn" title="Refresh services">↻</button></div>
+    </header>
+    <section class="welcome-row booking-welcome">
+      <div><h2>Service management</h2><p class="muted">Create and update the service catalogue and base prices.</p></div>
+      <span class="date-chip" id="todayLabel"></span>
+    </section>
+    <section class="module-summary" aria-label="Services summary">
+      <article class="module-summary-card"><span>Total services</span><strong id="sumTotal">—</strong></article>
+      <article class="module-summary-card"><span>Average base price</span><strong id="sumAverage">—</strong></article>
+      <article class="module-summary-card"><span>Lowest base price</span><strong id="sumLowest">—</strong></article>
+      <article class="module-summary-card"><span>Highest base price</span><strong id="sumHighest">—</strong></article></section>
+    <section class="content-panel module-panel">
+      <div class="panel-heading"><div><h3>Service catalogue</h3><p class="muted">Services available for customer bookings.</p></div><span class="source-tag">PostgreSQL</span></div>
+      <div class="module-toolbar">
+        <label class="module-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search service name…" autocomplete="off"></label>
+        <button class="primary-btn module-primary" id="addBtn" type="button">+ Add service</button></div>
+      <div class="module-feedback" id="moduleMessage" role="status" aria-live="polite">Loading services from PostgreSQL…</div>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table class="module-table"><thead><tr><th>Service</th><th>Base price</th><th>Bookings</th><th></th></tr></thead><tbody id="moduleRows"></tbody></table>
+      </div>
+      <div class="module-empty" id="emptyState" hidden>No services match your search.</div>
+      
+    </section>
+    <p class="footnote">Fixora Admin · Services data is loaded from the authenticated backend and PostgreSQL.</p>
+  </main>
+  
+  <div class="modal-backdrop" id="editModal" hidden><section class="manage-modal module-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><span class="eyebrow">SERVICE DETAILS</span><h2 id="modalTitle">Add service</h2></div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div>
+    <form id="editForm">
+      <label for="serviceName">Service name</label><input id="serviceName" maxlength="120" required>
+      <label for="servicePrice">Base price (BDT)</label><input id="servicePrice" type="number" min="0" max="100000000" step="0.01" required>
+      <p class="module-hint">Services already used in bookings are retained. This module edits the name and base price without deleting booking history.</p>
+      <p class="form-message" id="modalMessage" role="alert" aria-live="polite"></p>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn modal-save" id="saveBtn">Save service</button></div>
+    </form>
+  </section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="module-common.js"></script><script src="services.js"></script>
+</body>
+</html>

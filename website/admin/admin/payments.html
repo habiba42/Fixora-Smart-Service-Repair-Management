@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d"><title>Fixora Admin — Payments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="dashboard-page module-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link" href="dashboard.html"><span>▦</span> Overview</a>
+<a class="side-link" href="bookings.html"><span>▤</span> Bookings</a>
+<a class="side-link" href="customers.html"><span>♙</span> Customers</a>
+<a class="side-link" href="technicians.html"><span>⚒</span> Technicians</a>
+<a class="side-link" href="services.html"><span>◇</span> Services</a>
+<a class="side-link active" href="payments.html"><span>৳</span> Payments</a>
+    <div class="sidebar-bottom">
+      <div class="admin-mini"><div class="avatar" id="avatar">A</div><div><strong id="adminName">Administrator</strong><small>Super administrator</small></div></div>
+      <button class="side-link logout-link" id="logoutBtn"><span>↪</span> Sign out</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">FIXORA OPERATIONS</span><h1>Payments</h1></div>
+      <div class="topbar-right"><span class="live-indicator">● Live database</span><button class="icon-btn" id="refreshBtn" title="Refresh payments">↻</button></div>
+    </header>
+    <section class="welcome-row booking-welcome">
+      <div><h2>Payment management</h2><p class="muted">Review payment records, methods, amounts and booking references.</p></div>
+      <span class="date-chip" id="todayLabel"></span>
+    </section>
+    <section class="module-summary" aria-label="Payments summary">
+      <article class="module-summary-card"><span>Total payment records</span><strong id="sumTotal">—</strong></article>
+      <article class="module-summary-card"><span>Pending records</span><strong id="sumPending">—</strong></article>
+      <article class="module-summary-card"><span>Successful records</span><strong id="sumSuccessful">—</strong></article>
+      <article class="module-summary-card"><span>Total recorded amount</span><strong id="sumAmount">—</strong></article></section>
+    <section class="content-panel module-panel">
+      <div class="panel-heading"><div><h3>All payment records</h3><p class="muted">Payment entries and their current recorded status.</p></div><span class="source-tag">PostgreSQL</span></div>
+      <div class="module-toolbar">
+        <label class="module-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search payment, booking or customer…" autocomplete="off"></label>
+        <select id="statusFilter" aria-label="Filter by payment status"><option value="all">All statuses</option><option>Pending</option><option>Successful</option><option>Failed</option><option>Refunded</option></select></div>
+      <div class="module-feedback" id="moduleMessage" role="status" aria-live="polite">Loading payments from PostgreSQL…</div>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table class="module-table"><thead><tr><th>Payment</th><th>Booking</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="moduleRows"></tbody></table>
+      </div>
+      <div class="module-empty" id="emptyState" hidden>No payment records match your search or status filter.</div>
+      <div class="module-note"><strong>Payment gateway status:</strong> The current backend records payment requests as Pending. It does not yet connect to a payment gateway or verify bank/mobile-financial transactions. Do not treat a pending record as money received.</div>
+    </section>
+    <p class="footnote">Fixora Admin · Payments data is loaded from the authenticated backend and PostgreSQL.</p>
+  </main>
+  
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="module-common.js"></script><script src="payments.js"></script>
+</body>
+</html>

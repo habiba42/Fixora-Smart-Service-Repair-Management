@@ -9,7 +9,7 @@
 
 using namespace std;
 
-// Technician Structure
+
 struct Technician
 {
     int technicianId;
@@ -19,7 +19,7 @@ struct Technician
     int activeJobs;
 };
 
-// Strategy Interface
+
 class TechnicianAssignmentStrategy
 {
 public:
@@ -30,7 +30,7 @@ public:
     virtual ~TechnicianAssignmentStrategy() = default;
 };
 
-// 1. Nearest Technician
+
 class NearestTechnicianStrategy
     : public TechnicianAssignmentStrategy
 {
@@ -50,7 +50,7 @@ public:
     }
 };
 
-// 2. Highest Rated Technician
+
 class HighestRatedStrategy
     : public TechnicianAssignmentStrategy
 {
@@ -70,7 +70,7 @@ public:
     }
 };
 
-// 3. Lowest Workload Technician
+
 class LowestWorkloadStrategy
     : public TechnicianAssignmentStrategy
 {
@@ -90,7 +90,7 @@ public:
     }
 };
 
-// 4. Best Available Technician
+
 class BestAvailableTechnicianStrategy
     : public TechnicianAssignmentStrategy
 {
@@ -116,7 +116,7 @@ public:
     }
 };
 
-// Context Class
+
 class TechnicianAssignmentContext
 {
 private:

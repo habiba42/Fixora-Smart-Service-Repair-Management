@@ -35,7 +35,6 @@ public:
 
         logger.log("Fixora booking process started.");
 
-        // 1. Booking Access Check
         cout << "\n----- BOOKING ACCESS CHECK -----" << endl;
 
         if (!proxy.createBooking(booking))
@@ -47,7 +46,7 @@ public:
         publisher.notifyAll("Your booking has been created!");
         logger.log("New booking created successfully.");
 
-        // 2. Service Processing
+        
         cout << "\n----- SERVICE PROCESSING -----" << endl;
 
         unique_ptr<ServiceHandler> handler(
@@ -58,7 +57,7 @@ public:
 
         logger.log("Repair service processing completed.");
 
-        // 3. Technician Assignment
+        
         cout << "\n----- TECHNICIAN ASSIGNMENT -----" << endl;
 
         TechnicianAssignmentContext context;
@@ -94,7 +93,7 @@ public:
             return;
         }
 
-        // 4. Service Cost Calculation
+        
         cout << "\n----- SERVICE COST -----" << endl;
 
         if (cost == nullptr)
@@ -111,7 +110,7 @@ public:
 
         logger.log("Service cost calculated successfully.");
 
-        // 5. Payment Processing
+      
         cout << "\n----- PAYMENT PROCESSING -----" << endl;
 
         payment.pay(cost->getCost());

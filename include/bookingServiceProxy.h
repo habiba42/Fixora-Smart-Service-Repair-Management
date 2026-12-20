@@ -7,7 +7,7 @@
 
 using namespace std;
 
-// Subject Interface
+
 class BookingService
 {
 public:
@@ -16,7 +16,7 @@ public:
     virtual ~BookingService() = default;
 };
 
-// Real Subject
+
 class RealBookingService : public BookingService
 {
 public:
@@ -29,7 +29,7 @@ public:
     }
 };
 
-// Proxy
+
 class BookingServiceProxy : public BookingService
 {
 private:

@@ -1,25 +1,25 @@
-FIXORA WEBSITE UPDATE
+FIXORA ADMIN PORTAL - FRONTEND ADDITION
 
-Replace these three files in your existing project:
-  Fixora/website/app.js
-  Fixora/website/index.html
-  Fixora/website/styles.css
+This folder contains a separate admin login and overview dashboard.
+It does not replace or modify the existing customer website.
 
-Keep your existing C++ Drogon backend and PostgreSQL files unchanged.
+INSTALL
+1. Copy the complete "admin" folder into your existing Fixora/website/ folder.
+2. Keep your existing website/index.html, app.js and styles.css unchanged.
+3. Ensure the Drogon backend is running at http://localhost:8080.
+4. Serve the website folder using your existing local web server.
+5. Open /admin/ (or /admin/index.html).
 
-LOCAL TESTING
-1. Start the Drogon backend from Fixora/backend.
-2. Open Fixora/website/index.html using VS Code Live Server (recommended).
-3. Test signup/login, service search, date selection, technician selection, booking, and My bookings.
+WORKING FEATURES
+- Admin login: POST /api/admin/login
+- Session verification: GET /api/admin/me
+- Admin logout: POST /api/admin/logout
+- Dashboard statistics: GET /api/admin/dashboard
+- Statistics are fetched from the backend; no sample values are embedded.
+- Admin session token is stored in sessionStorage, separate from customer sessions.
 
-API ROUTES USED
-- POST /api/auth/signup
-- POST /api/auth/login
-- GET  /api/auth/me
-- POST /api/auth/logout
-- GET  /api/services
-- GET  /api/technicians?date=YYYY-MM-DD
-- POST /api/bookings
-- GET  /api/bookings
-
-Payment status is shown in booking history. This update does not claim to implement a live payment gateway.
+IMPORTANT
+- This is a frontend addition, not a full production deployment.
+- Bookings, customers, technicians, services and payments management screens are not implemented yet; their navigation deliberately says they are next modules instead of showing fake records.
+- Before deployment, use HTTPS, restrict CORS to the real website origin, protect cookies/tokens appropriately, add rate limiting and verify all admin routes server-side.
+- Do not put database credentials in website files.

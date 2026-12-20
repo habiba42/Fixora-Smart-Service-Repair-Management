@@ -6,7 +6,6 @@
 #include <string>
 using namespace std;
 
-// Component Interface
 class ServiceCost
 {
 public:
@@ -16,7 +15,7 @@ public:
     virtual ~ServiceCost() = default;
 };
 
-// Concrete Component
+
 
 class BasicServiceCost : public ServiceCost
 {
@@ -39,7 +38,7 @@ public:
 };
 
 
-// Base Decorator
+
 class ServiceCostDecorator : public ServiceCost
 {
 protected:
@@ -60,7 +59,6 @@ public:
     }
 };
 
-// Concrete Decorator 1
 class EmergencyService : public ServiceCostDecorator
 {
 public:
@@ -79,7 +77,7 @@ public:
     }
 };
 
-// Concrete Decorator 2
+
 class AdditionalParts : public ServiceCostDecorator
 {
 public:
@@ -98,7 +96,7 @@ public:
     }
 };
 
-// Concrete Decorator 3
+
 class ExtendedWarranty : public ServiceCostDecorator
 {
 public:

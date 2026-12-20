@@ -43,23 +43,23 @@
             <button id="searchButton" aria-label="Search">→</button>
           </div>
           <div class="search-meta">
-            <span>⌖ <span data-i18n="locationLabel">Serving Dhaka and nearby areas</span></span>
+            <span>⌖ <span data-i18n="locationLabel">Browse services available in your area</span></span>
             <span class="meta-separator">·</span>
-            <span data-i18n="verifiedPros">Verified professionals</span>
+            <span data-i18n="verifiedPros">Technician availability shown for your selected date</span>
           </div>
         </div>
         <div id="searchResults" class="search-results" aria-live="polite"></div>
         <div class="trust-row">
-          <div class="avatar-stack"><i>H</i><i>S</i><i>R</i><i>+</i></div>
-          <span><strong>4.9/5</strong> <span data-i18n="customerTrust">from happy customers</span></span>
+          <span class="trust-proof">✓</span>
+          <span data-i18n="customerTrust">Choose a service, select a technician and track your booking.</span>
           <span class="trust-divider"></span>
-          <span>✦ <span data-i18n="safeBooking">Safe, simple booking</span></span>
+          <span>✦ <span data-i18n="safeBooking">Clear booking and payment status</span></span>
         </div>
       </div>
 
       <div class="hero-art">
         <div class="hero-photo"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=85" alt="Professional technician working on a home repair" /></div>
-        <div class="floating-card card-top"><span class="status-dot"></span><div><b data-i18n="availableToday">Available today</b><small data-i18n="localExperts">Local experts near you</small></div><span class="card-arrow">↗</span></div>
+        <div class="floating-card card-top"><span class="status-dot"></span><div><b data-i18n="availableToday">Find an available technician</b><small data-i18n="localExperts">Availability depends on your selected date</small></div><span class="card-arrow">↗</span></div>
         <div class="floating-card card-bottom"><div class="mini-icon">✓</div><div><b data-i18n="peaceOfMind">Peace of mind, built in.</b><small data-i18n="supportText">Support from request to done</small></div></div>
         <div class="hero-stamp">FIX<br>IT<br><span>RIGHT.</span></div>
       </div>
@@ -85,11 +85,8 @@
         </div>
         <a class="text-link" href="#services" data-i18n="viewAll">Explore all services ↗</a>
       </div>
-      <div class="service-grid" id="serviceGrid">
-        <button class="service-card" data-service="Electrical Repair" type="button"><span class="service-emoji">ϟ</span><span class="service-count">01 / HOME</span><b data-i18n="electrical">Electrical</b><small data-i18n="electricalSub">Wiring, repairs & installation</small><span class="card-link">↗</span></button>
-        <button class="service-card" data-service="Plumbing" type="button"><span class="service-emoji">⌁</span><span class="service-count">02 / HOME</span><b data-i18n="plumbing">Plumbing</b><small data-i18n="plumbingSub">Leaks, pipes & fittings</small><span class="card-link">↗</span></button>
-        <button class="service-card" data-service="AC Repair" type="button"><span class="service-emoji">❄</span><span class="service-count">03 / HOME</span><b data-i18n="maintenance">Home maintenance</b><small data-i18n="maintenanceSub">AC, appliances & carpentry</small><span class="card-link">↗</span></button>
-        <button class="service-card" data-service="Automobile" type="button"><span class="service-emoji">⌁</span><span class="service-count">04 / AUTO</span><b data-i18n="automobile">Automobile</b><small data-i18n="automobileSub">Servicing, tyres & diagnostics</small><span class="card-link">↗</span></button>
+      <div class="service-grid" id="serviceGrid" aria-live="polite">
+        <div class="empty-state">Loading services from Fixora…</div>
       </div>
     </section>
 
@@ -102,9 +99,9 @@
           <a class="btn btn-white" href="#services" data-i18n="findService">Find your service ↗</a>
         </div>
         <div class="steps">
-          <div class="step"><span>01</span><div><h3 data-i18n="step1Title">Tell us what’s up</h3><p data-i18n="step1Sub">Choose a service, describe the issue and select a date that works for you.</p></div><b>↗</b></div>
-          <div class="step"><span>02</span><div><h3 data-i18n="step2Title">Compare your options</h3><p data-i18n="step2Sub">Review available professionals and their quotations before you decide.</p></div><b>↗</b></div>
-          <div class="step"><span>03</span><div><h3 data-i18n="step3Title">Track it to done</h3><p data-i18n="step3Sub">Confirm your booking, follow progress and keep payment details in one place.</p></div><b>↗</b></div>
+          <button class="step step-action" type="button" data-step-action="services"><span>01</span><div><h3 data-i18n="step1Title">Tell us what’s up</h3><p data-i18n="step1Sub">Browse a real service, describe the issue and choose a date.</p></div><b>↗</b></button>
+          <button class="step step-action" type="button" data-step-action="technicians"><span>02</span><div><h3 data-i18n="step2Title">Choose your technician</h3><p data-i18n="step2Sub">See technicians available for your selected date and choose who will visit.</p></div><b>↗</b></button>
+          <button class="step step-action" type="button" data-step-action="tracking"><span>03</span><div><h3 data-i18n="step3Title">Track your booking</h3><p data-i18n="step3Sub">Follow booking progress and view payment details from your account.</p></div><b>↗</b></button>
         </div>
       </div>
     </section>
@@ -165,6 +162,28 @@
         <label><span data-i18n="addressLabel">Service address</span><input id="bookingAddress" maxlength="500" placeholder="House, road, area, city" data-i18n-placeholder="addressPlaceholder" required></label>
         <div class="technician-heading" data-i18n="chooseTechnician">Choose your technician</div>
         <div id="technicianOptions" class="technician-options" aria-live="polite"></div>
+        <section class="payment-choice" aria-labelledby="paymentChoiceTitle">
+          <div class="payment-choice-heading">
+            <strong id="paymentChoiceTitle" data-i18n="paymentMethodTitle">Choose payment method</strong>
+            <small data-i18n="paymentMethodIntro">Pay online now or pay cash after the service is completed.</small>
+          </div>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="bkash" required>
+            <span class="payment-brand payment-bkash">bK</span>
+            <span class="payment-option-copy"><strong>bKash</strong><small data-i18n="bkashPaymentNote">Online payment through SSLCommerz</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="nagad" required>
+            <span class="payment-brand payment-nagad">N</span>
+            <span class="payment-option-copy"><strong>Nagad</strong><small data-i18n="nagadPaymentNote">Online payment through SSLCommerz</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="cash" required>
+            <span class="payment-brand payment-cash">৳</span>
+            <span class="payment-option-copy"><strong data-i18n="cashAfterService">Cash after service</strong><small data-i18n="cashAfterServiceNote">Pay the technician after the repair is completed.</small></span>
+          </label>
+          <p class="payment-footnote" data-i18n="onlineGatewayNote">For bKash or Nagad, SSLCommerz will show the mobile-banking channels enabled for your merchant account.</p>
+        </section>
         <button class="btn btn-dark btn-full" type="submit" id="bookingSubmit" data-i18n="confirmBooking">Confirm booking</button>
       </form>
     </div>

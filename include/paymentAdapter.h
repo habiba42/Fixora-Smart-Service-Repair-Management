@@ -6,7 +6,7 @@
 #include <string>
 using namespace std;
 
-// Target Interface
+
 class PaymentProcessor
 {
 public:
@@ -15,7 +15,7 @@ public:
     virtual ~PaymentProcessor() = default;
 };
 
-// bKash Service
+
 class BKash
 {
 public:
@@ -26,7 +26,7 @@ public:
     }
 };
 
-// Nagad Service
+
 class Nagad
 {
 public:
@@ -37,7 +37,7 @@ public:
     }
 };
 
-// SSLCommerz Service
+
 class SSLCommerz
 {
 public:
@@ -48,7 +48,7 @@ public:
     }
 };
 
-// bKash Adapter
+
 class BKashAdapter : public PaymentProcessor
 {
 private:
@@ -61,7 +61,7 @@ public:
     }
 };
 
-// Nagad Adapter
+
 class NagadAdapter : public PaymentProcessor
 {
 private:
@@ -74,7 +74,7 @@ public:
     }
 };
 
-// SSLCommerz Adapter
+
 class SSLCommerzAdapter : public PaymentProcessor
 {
 private:

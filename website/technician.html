@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <title>Fixora Professionals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="technician.css">
+</head>
+<body class="technician-page">
+  <header class="topbar tech-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">f</span><span>fixora<span class="brand-dot">.</span></span></a>
+    <a class="btn btn-quiet" href="index.html">← Back to Fixora</a>
+  </header>
+  <main class="tech-shell">
+    <section class="tech-intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span> FIXORA PROFESSIONALS</div>
+      <h1>Good work.<br><em>More opportunity.</em></h1>
+      <p>Join Fixora to receive service requests, manage your assigned jobs and grow your professional work.</p>
+      <div class="tech-benefits">
+        <span>✓ Manage assigned jobs</span><span>✓ Update service progress</span><span>✓ Build your professional profile</span>
+      </div>
+    </section>
+
+    <section class="tech-panel" id="authPanel">
+      <div class="modal-brand">fixora<span>.</span></div>
+      <span class="modal-kicker">PROFESSIONAL ACCOUNT</span>
+      <h2 id="techAuthTitle">Join as a professional</h2>
+      <p class="tech-muted" id="techAuthDesc">Create an account. Fixora will review your application before you can sign in.</p>
+      <div class="auth-tabs">
+        <button type="button" class="active" id="techSignupTab">Register</button>
+        <button type="button" id="techLoginTab">Log in</button>
+      </div>
+      <form id="techSignupForm">
+        <label>Full name<input id="techName" maxlength="100" autocomplete="name" required placeholder="Your full name"></label>
+        <label>Email address<input id="techEmail" type="email" maxlength="150" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Phone number<input id="techPhone" type="tel" maxlength="30" autocomplete="tel" required placeholder="01XXXXXXXXX"></label>
+        <label>Password<input id="techPassword" type="password" minlength="8" maxlength="200" autocomplete="new-password" required placeholder="At least 8 characters"></label>
+        <button class="btn btn-dark btn-full" id="techSignupSubmit" type="submit">Submit registration ↗</button>
+      </form>
+      <form id="techLoginForm" hidden>
+        <label>Email address<input id="techLoginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="techLoginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button class="btn btn-dark btn-full" id="techLoginSubmit" type="submit">Log in ↗</button>
+      </form>
+      <p class="tech-message" id="techMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="tech-dashboard" id="techDashboard" hidden>
+      <div class="tech-dashboard-head">
+        <div><span class="modal-kicker">PROFESSIONAL WORKSPACE</span><h2 id="techWelcome">Welcome</h2><p class="tech-muted">Your assigned service requests.</p></div>
+        <div class="tech-dashboard-actions"><button class="btn btn-quiet" id="techRefresh">Refresh</button><button class="btn btn-dark" id="techLogout">Log out</button></div>
+      </div>
+      <div class="tech-jobs" id="techJobs" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="technician.js"></script>
+</body>
+</html>

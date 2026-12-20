@@ -13,7 +13,7 @@ int main()
     cout << "Welcome to Fixora!" << endl;
     cout << "Smart Service & Repair Management Platform" << endl;
 
-    // 1. Select Repair Service
+    
     int choice;
 
     cout << "\nSelect Your Repair Service:" << endl;
@@ -24,7 +24,7 @@ int main()
     cout << "Enter choice: ";
     cin >> choice;
 
-    // 2. Factory Pattern
+    
     ACRepairFactory acFactory;
     ElectricalFactory electricalFactory;
     PlumbingFactory plumbingFactory;
@@ -53,7 +53,6 @@ int main()
         return 0;
     }
 
-    // 3. Builder Pattern
     BookingBuilder builder;
 
     Booking myBooking = builder
@@ -77,10 +76,10 @@ int main()
         {"Hasan", 3.0, 4.7, 2}
     };
 
-    // 6. Strategy Pattern
+    
     int strategyChoice;
 
-    cout << "\nSelect Technician Strategy:" << endl;
+    cout << "Select Technician Strategy:" << endl;
     cout << "1. Nearest Technician" << endl;
     cout << "2. Highest Rated Technician" << endl;
     cout << "3. Lowest Workload Technician" << endl;
@@ -106,14 +105,14 @@ int main()
         return 0;
     }
 
-    // 7. Decorator Pattern
+    
     BasicServiceCost basicCost(service);
 
     EmergencyService emergency(&basicCost);
     AdditionalParts parts(&emergency);
     ExtendedWarranty warranty(&parts);
 
-    // 8. Observer Pattern
+    
     CustomerObserver customer;
     TechnicianObserver technicianObserver;
     AdminObserver admin;
@@ -124,7 +123,7 @@ int main()
     publisher.subscribe(&technicianObserver);
     publisher.subscribe(&admin);
 
-    // 9. Adapter Pattern - Payment Selection
+    
     cout << "\n===== FIXORA PAYMENT SYSTEM =====" << endl;
 
     cout << "1. Pay with bKash" << endl;
@@ -154,7 +153,7 @@ int main()
         return 0;
     }
 
-    // 10. Facade Pattern
+    
     BookingFacade facade;
 
     cout << "\n===== FIXORA BOOKING SYSTEM =====" << endl;
