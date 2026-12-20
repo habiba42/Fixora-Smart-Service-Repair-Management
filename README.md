@@ -44,5 +44,4 @@ Customers will be able to explore available services, submit service requests, r
 |---|---|---|
 | 1 | Habiba Rahman Dipa | 2312725042 |
 | 2 | Samiha Raihan Suchi | 2312708042 |
-| 3 | Saif Hasan Saikot | 2221751042 |
-| 4 | Tasneea Saba | 2421508042 |
+| 3 | Tasneea Saba | 2421508042 |
